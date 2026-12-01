@@ -12,6 +12,7 @@ import { ProductQuickViewModal } from './components/ProductQuickViewModal';
 import { OrderTracking } from './components/OrderTracking';
 import { BrandProvider } from './context/BrandContext';
 import { Check } from 'lucide-react';
+import { VideoStudio } from './components/VideoStudio';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -135,6 +136,8 @@ export default function App() {
             onStartCustomizing={() => handleNavigate('studio')}
             onBrowseCatalog={() => handleNavigate('catalog')}
           />
+
+          <VideoStudio />
 
           <CatalogSection
             onCustomize={handleSelectProductForStudio}
