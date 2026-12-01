@@ -79,7 +79,7 @@ export const VideoStudio: React.FC = () => {
           video_source: 'pexels',
           subtitle_enabled: true,
           paragraph_number: paragraphs,
-          voice_name: 'en-US-AriaNeural',
+          voice_name: language === 'Hindi' ? 'hi-IN-SwaraNeural' : language === 'Gujarati' ? 'gu-IN-DhwaniNeural' : 'en-US-AriaNeural',
         }),
       });
       const taskId = createResponse.data.task_id;
@@ -94,7 +94,10 @@ export const VideoStudio: React.FC = () => {
         const result = current.combined_videos?.[0] || current.videos?.[0];
         if (result) {
           const resolved = result.startsWith('http') ? result : `${baseUrl}${result.startsWith('/') ? '' : '/'}${result}`;
-          setVideoUrl(resolved);
+          const artifactResponse = await fetch(resolved, { headers: apiKey.trim() ? { 'x-api-key': apiKey.trim() } : {} });
+          if (!artifactResponse.ok) throw new Error('Video was generated, but downloading it failed. Check the API key and CORS settings.');
+          const artifactBlob = await artifactResponse.blob();
+          setVideoUrl(URL.createObjectURL(artifactBlob));
           setStage('Your Instagram Reel is ready.');
           try {
             const meta = await apiFetch<{ title: string; caption: string; hashtags: string[] }>('/api/v1/social-metadata', {
